@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mini-project 1: Trang HTML chuẩn đầu tiên</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f0f4ff;
+      color: #1e1e2e;
+    }
+
+    /* NAV */
+    nav {
+      background: #fff;
+      border-bottom: 3px solid #6c63ff;
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 56px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      box-shadow: 0 2px 8px rgba(108,99,255,0.1);
+    }
+    .logo { font-weight: 800; font-size: 1.1rem; color: #6c63ff; }
+    nav ul { list-style: none; display: flex; gap: 1.5rem; }
+    nav a { text-decoration: none; color: #555; font-size: 0.9rem; font-weight: 500; }
+    nav a:hover { color: #6c63ff; }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(135deg, #6c63ff 0%, #48cfad 100%);
+      color: #fff;
+      text-align: center;
+      padding: 5rem 1.5rem 4rem;
+    }
+    .hero .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.25);
+      border-radius: 999px;
+      padding: 0.3rem 1rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      margin-bottom: 1rem;
+    }
+    .hero h1 { font-size: clamp(1.8rem, 4vw, 3rem); font-weight: 800; margin-bottom: 0.8rem; }
+    .hero p  { font-size: 1rem; opacity: 0.9; max-width: 500px; margin: 0 auto 2rem; }
+    .btn {
+      display: inline-block;
+      background: #fff;
+      color: #6c63ff;
+      font-weight: 700;
+      padding: 0.7rem 1.8rem;
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: transform 0.15s;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+    }
+    .btn:hover { transform: translateY(-2px); }
+
+    /* CONTAINER */
+    .container { max-width: 860px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+
+    /* SECTION TITLE */
+    .section-title {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin: 2.5rem 0 1rem;
+      color: #6c63ff;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .section-title span.num {
+      background: #6c63ff;
+      color: #fff;
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+
+    /* CARD */
+    .card {
+      background: #fff;
+      border-radius: 14px;
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 1rem;
+      border-left: 5px solid #6c63ff;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    }
+    .card h3 { font-size: 1rem; font-weight: 700; color: #6c63ff; margin-bottom: 0.3rem; }
+    .card p  { font-size: 0.9rem; color: #555; line-height: 1.65; }
+
+    /* CODE BLOCK */
+    pre {
+      background: #1e1e2e;
+      color: #cdd6f4;
+      border-radius: 12px;
+      padding: 1.25rem 1.5rem;
+      font-size: 0.85rem;
+      line-height: 1.8;
+      overflow-x: auto;
+      margin: 1rem 0;
+    }
+    .t { color: #cba6f7; }
+    .a { color: #89dceb; }
+    .v { color: #a6e3a1; }
+    .c { color: #585b70; font-style: italic; }
+    .i  { display: block; padding-left: 1.5rem; }
+    .ii { display: block; padding-left: 3rem; }
+
+    /* TAG GRID */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 0.85rem;
+      margin: 1rem 0;
+    }
+    .tag-card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 1rem 1.1rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      border-top: 4px solid;
+    }
+    .tag-card:nth-child(1) { border-color: #6c63ff; }
+    .tag-card:nth-child(2) { border-color: #48cfad; }
+    .tag-card:nth-child(3) { border-color: #f7a8d8; }
+    .tag-card:nth-child(4) { border-color: #ffd166; }
+    .tag-card:nth-child(5) { border-color: #ff6b6b; }
+    .tag-card:nth-child(6) { border-color: #74b9ff; }
+    .tag-card code {
+      font-family: 'Courier New', monospace;
+      font-size: 0.82rem;
+      color: #6c63ff;
+      background: #f0f4ff;
+      padding: 2px 6px;
+      border-radius: 4px;
+      display: block;
+      margin-bottom: 0.4rem;
+    }
+    .tag-card p { font-size: 0.82rem; color: #666; }
+
+    /* DIAGRAM */
+    .diagram { margin: 1rem 0; }
+    .d-row { display: flex; align-items: center; gap: 0.75rem; padding: 0.5rem 0; }
+    .d-row.l1 { padding-left: 1.5rem; }
+    .d-row.l2 { padding-left: 3rem; }
+    .d-tag {
+      background: #f0f4ff;
+      border: 1.5px solid #c7c2ff;
+      border-radius: 6px;
+      font-family: monospace;
+      font-size: 0.82rem;
+      color: #6c63ff;
+      padding: 3px 10px;
+      white-space: nowrap;
+    }
+    .d-arrow { color: #bbb; }
+    .d-desc  { font-size: 0.85rem; color: #666; }
+
+    /* TIP */
+    .tip {
+      background: #fff9e6;
+      border-left: 4px solid #ffd166;
+      border-radius: 0 10px 10px 0;
+      padding: 0.9rem 1.2rem;
+      font-size: 0.88rem;
+      color: #555;
+      margin: 1rem 0;
+    }
+    .tip strong { color: #c99000; }
+
+    /* FOOTER */
+    footer {
+      background: #1e1e2e;
+      color: #aaa;
+      text-align: center;
+      padding: 1.75rem 1rem;
+      font-size: 0.83rem;
+    }
+    footer strong { color: #6c63ff; }
+
+    @media (max-width: 560px) { nav ul { display: none; } }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">&lt;HTML101&gt;</div>
+    <ul>
+      <li><a href="#doctype">DOCTYPE</a></li>
+      <li><a href="#cautruc">Cấu trúc</a></li>
+      <li><a href="#head">Head</a></li>
+      <li><a href="#body">Body</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero">
+    <div class="badge">📚 Mini-project 1</div>
+    <h1>Trang HTML chuẩn đầu tiên</h1>
+    <p>Học cấu trúc tài liệu HTML5 — nền tảng của mọi trang web từ đơn giản đến phức tạp.</p>
+    <a href="#doctype" class="btn">Bắt đầu khám phá →</a>
+  </header>
+
+  <main class="container">
+
+    <!-- 1. DOCTYPE -->
+    <section id="doctype">
+      <h2 class="section-title"><span class="num">1</span> DOCTYPE là gì?</h2>
+      <div class="card">
+        <h3>Khai báo kiểu tài liệu</h3>
+        <p><code>&lt;!DOCTYPE html&gt;</code> là dòng <strong>đầu tiên bắt buộc</strong> trong mọi trang HTML5. Nó báo cho trình duyệt biết dùng chuẩn HTML5, giúp render đúng chế độ (standards mode), tránh lỗi hiển thị.</p>
+      </div>
+      <pre><span class="t">&lt;!DOCTYPE html&gt;</span>
+<span class="c">↑ Dòng đầu tiên, trước mọi thẻ khác</span></pre>
+      <div class="tip"><strong>💡 Lưu ý:</strong> Nếu thiếu DOCTYPE, trình duyệt vào chế độ "quirks mode" — trang có thể bị vỡ layout.</div>
+    </section>
+
+    <!-- 2. CẤU TRÚC -->
+    <section id="cautruc">
+      <h2 class="section-title"><span class="num">2</span> Cấu trúc tài liệu HTML</h2>
+      <div class="diagram">
+        <div class="d-row">
+          <span class="d-tag">&lt;!DOCTYPE html&gt;</span>
+          <span class="d-desc">Khai báo chuẩn HTML5</span>
+        </div>
+        <div class="d-row">
+          <span class="d-tag">&lt;html lang="vi"&gt;</span>
+          <span class="d-desc">Phần tử gốc — bọc tất cả</span>
+        </div>
+        <div class="d-row l1">
+          <span class="d-arrow">└─</span>
+          <span class="d-tag">&lt;head&gt;</span>
+          <span class="d-desc">Metadata, không hiển thị</span>
+        </div>
+        <div class="d-row l2">
+          <span class="d-arrow">└─</span>
+          <span class="d-tag">&lt;meta&gt; &lt;title&gt; &lt;link&gt;</span>
+          <span class="d-desc">Charset, tiêu đề, CSS...</span>
+        </div>
+        <div class="d-row l1">
+          <span class="d-arrow">└─</span>
+          <span class="d-tag">&lt;body&gt;</span>
+          <span class="d-desc">Nội dung hiển thị</span>
+        </div>
+        <div class="d-row l2">
+          <span class="d-arrow">└─</span>
+          <span class="d-tag">&lt;header&gt; &lt;main&gt; &lt;footer&gt;</span>
+          <span class="d-desc">Vùng semantic</span>
+        </div>
+      </div>
+      <pre><span class="t">&lt;!DOCTYPE html&gt;</span>
+<span class="t">&lt;html <span class="a">lang</span>=<span class="v">"vi"</span>&gt;</span>
+<span class="i t">&lt;head&gt;</span>
+<span class="ii t">&lt;meta <span class="a">charset</span>=<span class="v">"UTF-8"</span>&gt;</span>
+<span class="ii t">&lt;meta <span class="a">name</span>=<span class="v">"viewport"</span> <span class="a">content</span>=<span class="v">"width=device-width, initial-scale=1.0"</span>&gt;</span>
+<span class="ii t">&lt;title&gt;</span>Tiêu đề trang<span class="t">&lt;/title&gt;</span>
+<span class="i t">&lt;/head&gt;</span>
+<span class="i t">&lt;body&gt;</span>
+<span class="ii c">&lt;!-- Nội dung hiển thị ở đây --&gt;</span>
+<span class="i t">&lt;/body&gt;</span>
+<span class="t">&lt;/html&gt;</span></pre>
+    </section>
+
+    <!-- 3. HEAD -->
+    <section id="head">
+      <h2 class="section-title"><span class="num">3</span> Thẻ &lt;head&gt;</h2>
+      <div class="card">
+        <h3>Metadata — không thấy nhưng rất quan trọng</h3>
+        <p>Nội dung trong <code>&lt;head&gt;</code> không hiển thị trên trang, nhưng ảnh hưởng trực tiếp đến SEO, hiển thị tab và responsive.</p>
+      </div>
+      <div class="grid">
+        <div class="tag-card"><code>&lt;meta charset&gt;</code><p>Hỗ trợ tiếng Việt, emoji và mọi ký tự Unicode (UTF-8)</p></div>
+        <div class="tag-card"><code>&lt;meta viewport&gt;</code><p>Tối ưu hiển thị trên điện thoại — bắt buộc cho responsive</p></div>
+        <div class="tag-card"><code>&lt;title&gt;</code><p>Tiêu đề hiển thị trên tab và kết quả Google</p></div>
+        <div class="tag-card"><code>&lt;link stylesheet&gt;</code><p>Nhúng file CSS ngoài vào trang</p></div>
+        <div class="tag-card"><code>&lt;meta description&gt;</code><p>Mô tả trang cho SEO</p></div>
+        <div class="tag-card"><code>&lt;link icon&gt;</code><p>Favicon — biểu tượng nhỏ trên tab trình duyệt</p></div>
+      </div>
+    </section>
+
+    <!-- 4. BODY -->
+    <section id="body">
+      <h2 class="section-title"><span class="num">4</span> Thẻ &lt;body&gt;</h2>
+      <div class="card">
+        <h3>Nội dung hiển thị cho người dùng</h3>
+        <p>Tất cả những gì bạn thấy trên trang web đều nằm trong <code>&lt;body&gt;</code>. HTML5 có các thẻ semantic giúp chia vùng rõ ràng.</p>
+      </div>
+      <div class="grid">
+        <div class="tag-card"><code>&lt;header&gt;</code><p>Đầu trang — logo, menu điều hướng</p></div>
+        <div class="tag-card"><code>&lt;nav&gt;</code><p>Menu điều hướng chính</p></div>
+        <div class="tag-card"><code>&lt;main&gt;</code><p>Nội dung chính, độc nhất của trang</p></div>
+        <div class="tag-card"><code>&lt;section&gt;</code><p>Phân vùng nội dung theo chủ đề</p></div>
+        <div class="tag-card"><code>&lt;article&gt;</code><p>Bài viết, tin tức, nội dung độc lập</p></div>
+        <div class="tag-card"><code>&lt;footer&gt;</code><p>Cuối trang — bản quyền, liên hệ</p></div>
+      </div>
+      <div class="tip"><strong>💡 Mẹo:</strong> Dùng đúng thẻ semantic giúp Google hiểu nội dung trang tốt hơn và hỗ trợ người dùng khiếm khuyết (screen reader).</div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Mini-project 1 · <strong>Trang HTML chuẩn đầu tiên</strong> · Học lập trình web từ nền tảng ✨</p>
+  </footer>
+
+</body>
+</html>
